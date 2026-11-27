@@ -1371,11 +1371,44 @@ function blogIndexBody() {
   `;
 }
 
+const ARTICLE_CTA_TOOL = {
+  "compress-photo-to-100kb-for-a-form": "/compress-image/",
+  "compress-images-without-uploading": "/compress-image/",
+  "optimize-images-for-adsense-pagespeed": "/compress-image/",
+  "why-is-my-png-bigger-than-my-jpg": "/convert-image/",
+  "png-to-jpg-or-webp-which-format-to-choose": "/convert-image/",
+  "webp-vs-png-transparent-backgrounds": "/convert-image/",
+  "heic-to-png-in-browser": "/convert-image/",
+  "resize-photo-to-500x500-for-an-avatar": "/resize-image/",
+  "image-size-presets-for-social-platforms": "/resize-image/",
+  "how-to-remove-exif-data-from-a-photo": "/remove-exif/",
+  "image-metadata-exif-privacy": "/remove-exif/",
+  "make-transparent-png-from-a-portrait": "/remove-background/",
+  "remove-background-without-uploading": "/remove-background/",
+  "browser-ai-vs-cloud-ai-image-editing": "/remove-background/",
+  "transparent-png-for-profile-photos": "/remove-background/",
+  "keep-hair-detail-when-removing-background": "/remove-background/",
+  "passport-photo-background-rules": "/remove-background/",
+  "remove-background-for-profile-photos": "/remove-background/",
+  "offline-image-tools-with-service-worker": "/remove-background/",
+  "why-no-signup-image-tools": "/remove-background/",
+};
+
+const CTA_COPY_BY_TOOL = {
+  "/compress-image/": "Shrink a photo to the size you need, right in your browser.",
+  "/convert-image/": "Switch between PNG, JPG and WebP without uploading your file.",
+  "/resize-image/": "Set exact pixels or pick a preset, all on your device.",
+  "/remove-exif/": "Strip location and camera tags before you share a photo.",
+  "/remove-background/": "Cut out a portrait locally and export a transparent PNG.",
+};
+
 function articleBody(article) {
   const crumb = breadcrumbHtml([
     { label: "Blog", href: "/blog/" },
     { label: article.title, href: `/blog/${article.slug}/` },
   ]);
+  const ctaToolPath = ARTICLE_CTA_TOOL[article.slug] || "/remove-background/";
+  const ctaTool = TOOLS.find((item) => item.path === ctaToolPath);
 
   return `
     ${crumb.html}
@@ -1390,8 +1423,8 @@ function articleBody(article) {
       ${adSlot("article-mid")}
       <div class="article-cta">
         <h2>Try it yourself</h2>
-        <p>Remove a portrait background locally and export a transparent PNG.</p>
-        <a class="btn primary" href="/remove-background/">Open the remover</a>
+        <p>${CTA_COPY_BY_TOOL[ctaToolPath]}</p>
+        <a class="btn primary" href="${ctaToolPath}">Open the ${esc(ctaTool.name)}</a>
       </div>
     </article>
     <section class="section">
