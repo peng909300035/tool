@@ -886,6 +886,8 @@ export function layout({
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/styles.css">
   ${schema.map(ld).join("\n  ")}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4950388947645250"
+    crossorigin="anonymous"></script>
 </head>
 <body class="${esc(bodyClass)}"${dataTool ? ` data-tool="${esc(dataTool)}"` : ""}>
   <a class="skip-link" href="#main">Skip to content</a>
