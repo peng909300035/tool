@@ -60,7 +60,7 @@ Allow: /
 Sitemap: ${SITE.origin}/sitemap.xml
 `;
 
-const adsTxt = `google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+const adsTxt = `google.com, pub-4950388947645250, DIRECT, f08c47fec0942fa0
 `;
 
 const headersTxt = `/*
